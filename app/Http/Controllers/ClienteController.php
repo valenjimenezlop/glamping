@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ClienteRequest;
 use Illuminate\Http\Request;
 use App\Models\Cliente;
 
@@ -13,14 +14,16 @@ class ClienteController extends Controller
     }
 
     //Guardar cliente
-    public function store(Request $request)
+    public function store(ClienteRequest $request)
     {
         // Validación básica
-        $request->validate([
-            'nombre' => 'required',
-            'correo' => 'required|email',
-            'telefono' => 'required|numeric',
-        ]);
+        // $request->validate([
+        //     'nombre' => 'required',
+        //     'correo' => 'required|email',
+        //     'telefono' => 'required|numeric',
+        // ]);
+
+       
         
         // Verificar si el correo ya existe
         $existe = Cliente::where('correo', $request->correo)->first();

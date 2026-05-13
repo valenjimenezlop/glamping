@@ -13,5 +13,5 @@ class Cliente extends Model
         'telefono'
     ];
 
-    public $timestamps = true;
+    public $timestamps = false;
 }
